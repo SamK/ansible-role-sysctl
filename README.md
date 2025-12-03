@@ -1,10 +1,10 @@
-# [sysctl](#sysctl)
+# [Ansible role sysctl](#ansible-role-sysctl)
 
 Configure sysctl on your system.
 
-|GitHub|GitLab|Quality|Downloads|Version|
-|------|------|-------|---------|-------|
-|[![github](https://github.com/robertdebock/ansible-role-sysctl/workflows/Ansible%20Molecule/badge.svg)](https://github.com/robertdebock/ansible-role-sysctl/actions)|[![gitlab](https://gitlab.com/robertdebock-iac/ansible-role-sysctl/badges/master/pipeline.svg)](https://gitlab.com/robertdebock-iac/ansible-role-sysctl)|[![quality](https://img.shields.io/ansible/quality/42309)](https://galaxy.ansible.com/robertdebock/sysctl)|[![downloads](https://img.shields.io/ansible/role/d/42309)](https://galaxy.ansible.com/robertdebock/sysctl)|[![Version](https://img.shields.io/github/release/robertdebock/ansible-role-sysctl.svg)](https://github.com/robertdebock/ansible-role-sysctl/releases/)|
+|GitHub|GitLab|Downloads|Version|
+|------|------|---------|-------|
+|[![github](https://github.com/robertdebock/ansible-role-sysctl/workflows/Ansible%20Molecule/badge.svg)](https://github.com/robertdebock/ansible-role-sysctl/actions)|[![gitlab](https://gitlab.com/robertdebock-iac/ansible-role-sysctl/badges/master/pipeline.svg)](https://gitlab.com/robertdebock-iac/ansible-role-sysctl)|[![downloads](https://img.shields.io/ansible/role/d/robertdebock/sysctl)](https://galaxy.ansible.com/robertdebock/sysctl)|[![Version](https://img.shields.io/github/release/robertdebock/ansible-role-sysctl.svg)](https://github.com/robertdebock/ansible-role-sysctl/releases/)|
 
 ## [Example Playbook](#example-playbook)
 
@@ -14,8 +14,8 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
 ---
 - name: Converge
   hosts: all
-  become: yes
-  gather_facts: yes
+  become: true
+  gather_facts: true
 
   roles:
     - role: robertdebock.sysctl
@@ -30,8 +30,8 @@ The machine needs to be prepared. In CI this is done using [`molecule/default/pr
 ---
 - name: Prepare
   hosts: all
-  become: yes
-  gather_facts: no
+  become: true
+  gather_facts: false
 
   roles:
     - role: robertdebock.bootstrap
@@ -48,11 +48,11 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 # defaults file for sysctl
 
 # Verify token value with the sysctl command and set with -w if necessary
-sysctl_set: yes
+sysctl_set: true
 
 # if yes, performs a /sbin/sysctl -p if the sysctl_file is updated.
 # If no, does not reload sysctl even if the sysctl_file is updated
-sysctl_reload: yes
+sysctl_reload: true
 ```
 
 ## [Requirements](#requirements)
@@ -69,7 +69,7 @@ The following roles are used to prepare a system. You can prepare your system in
 
 ## [Context](#context)
 
-This role is a part of many compatible roles. Have a look at [the documentation of these roles](https://robertdebock.nl/) for further information.
+This role is part of many compatible roles. Have a look at [the documentation of these roles](https://robertdebock.nl/) for further information.
 
 Here is an overview of related roles:
 ![dependencies](https://raw.githubusercontent.com/robertdebock/ansible-role-sysctl/png/requirements.png "Dependencies")
@@ -80,20 +80,19 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 
 |container|tags|
 |---------|----|
-|[Alpine](https://hub.docker.com/repository/docker/robertdebock/alpine/general)|all|
-|[EL](https://hub.docker.com/repository/docker/robertdebock/enterpriselinux/general)|8, 9|
-|[Debian](https://hub.docker.com/repository/docker/robertdebock/debian/general)|all|
-|[Fedora](https://hub.docker.com/repository/docker/robertdebock/fedora/general)|all|
-|[opensuse](https://hub.docker.com/repository/docker/robertdebock/opensuse/general)|all|
-|[Ubuntu](https://hub.docker.com/repository/docker/robertdebock/ubuntu/general)|all|
+|[Alpine](https://hub.docker.com/r/robertdebock/alpine)|all|
+|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|9|
+|[Debian](https://hub.docker.com/r/robertdebock/debian)|all|
+|[Fedora](https://hub.docker.com/r/robertdebock/fedora)|all|
+|[Ubuntu](https://hub.docker.com/r/robertdebock/ubuntu)|all|
 
-The minimum version of Ansible required is 2.12, tests have been done to:
+The minimum version of Ansible required is 2.12, tests have been done on:
 
 - The previous version.
 - The current version.
 - The development version.
 
-If you find issues, please register them in [GitHub](https://github.com/robertdebock/ansible-role-sysctl/issues)
+If you find issues, please register them on [GitHub](https://github.com/robertdebock/ansible-role-sysctl/issues).
 
 ## [License](#license)
 
